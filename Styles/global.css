@@ -1,0 +1,66 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+  scroll-behavior: smooth;
+  /*outline: 1px dotted red;*/
+}
+
+html,
+body {
+  min-height: 100%;
+  min-width: 100%;
+  font-family: var(--normal-font);
+  font-size: 18px;
+  color: var(--paper);
+  background-color: #110C0E;
+}
+/* 
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+} */
+
+@font-face {
+  font-family: "Ewert";
+  src: url("/Assets/Fonts/Ewert/Ewert-Regular.woff2");
+}
+
+@font-face {
+  font-family: "EB-Garamond";
+  src: url("/Assets/Fonts/EB_Garamond/EBGaramond-VariableFont_wght.woff2");
+}
+
+:root {
+  --normal-font: "EB-Garamond", Georgia, serif;
+  --heading-font: "Ewert", Georgia, serif;
+  --wine: #3A191D;
+  --wine2: #5B2528;
+  --ink: #26191A;
+  --paper: #EADFC9;
+  --paper2: #D8C8A9;
+  --teal: #657F76;
+  --teal2: #405D57;
+  --gold: #C49B5B;
+  --gold2: #E4C88D;
+  --muted: #B5A48D;
+  --shadow: rgba(12, 5, 7, 0.48);
+  --ease: cubic-bezier(0.2, 0.75, 0.2. 1);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--gold2);
+  outline-offset: 3px;
+}
