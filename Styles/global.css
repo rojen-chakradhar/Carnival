@@ -67,11 +67,9 @@ button:focus-visible, input:focus-visible {
 
 .game-frame {
   position: relative;
-  /* height: min(100dvh, 56.25dvw);
-  width: min(100dvw, 177.7778dvh); */
-  height: 100dvh;
-  width: 100dvw;
-  /* aspect-ratio: 16/9; */
+  height: min(100dvh, 56.25dvw);
+  width: min(100dvw, 177.7778dvh);
+  aspect-ratio: 16/9;
   box-shadow: 0 25px 90px #000000;
   background-color: #221619;
   overflow: hidden;
