@@ -5,7 +5,7 @@
   text-decoration: none;
   list-style: none;
   scroll-behavior: smooth;
-  /*outline: 1px dotted red;*/
+  /* outline: 1px dotted red; */
 }
 
 html,
@@ -17,13 +17,13 @@ body {
   color: var(--paper);
   background-color: #110C0E;
 }
-/* 
+
 body {
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-} */
+}
 
 @font-face {
   font-family: "Ewert";
@@ -63,4 +63,71 @@ button {
 button:focus-visible, input:focus-visible {
   outline: 2px solid var(--gold2);
   outline-offset: 3px;
+}
+
+.game-frame {
+  position: relative;
+  /* height: min(100dvh, 56.25dvw);
+  width: min(100dvw, 177.7778dvh); */
+  height: 100dvh;
+  width: 100dvw;
+  /* aspect-ratio: 16/9; */
+  box-shadow: 0 25px 90px #000000;
+  background-color: #221619;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.film-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.075;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  z-index: 999;
+  pointer-events: none;
+}
+
+.topline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 3.2%;
+  background: linear-gradient(180deg, rgba(14, 8, 10, 0.6), transparent);
+  z-index: 12;
+}
+
+.topline[hidden] {
+  display: none;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wallet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: bold;
+  text-shadow: 0 2px 8px #000;
+  color: var(--gold2);
+}
+
+.wallet small {
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--paper2);
+}
+
+.coin-icon {
+  font-size: 21px;
+  color: var(--gold2);
 }
