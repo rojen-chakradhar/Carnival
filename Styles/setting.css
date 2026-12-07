@@ -1,0 +1,52 @@
+.settings-screen {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: radial-gradient(ellipse at 50% 50%, #56665b, #201b1c 60%);
+}
+
+.settings-screen.active {
+	display: flex;
+}
+
+.settings-page-panel {
+	width: min(510px, 94%);
+  display: flex;
+  flex-direction: column;
+	padding: clamp(25px, 4vw, 42px);
+	text-align: left;
+}
+
+.settings-page-panel h2 {
+	margin: 0 0 20px;
+	font-family: var(--heading-font);
+	font-size: clamp(32px, 3.25vw, 72px);
+	font-weight: normal;
+	text-transform: uppercase;
+	line-height: 0.98;
+  text-align: center;
+	letter-spacing: 0.025em;
+	text-shadow: 0 3px 0 #63322d, 0 3px 20px #10080a;
+	color: #f0dfbf;
+}
+
+.settings-page-panel .settings-row {
+	margin: 24px 0;
+}
+
+.settings-page-panel .full-width {
+	margin-top: 8px;
+}
+
+.reset-progress {
+	margin: 16px auto 0;
+	display: block;
+	font-size: 14px;
+	text-decoration: underline;
+	color: #79513e;
+}
+
+.reset-progress:hover {
+	color: #3d2824;
+}

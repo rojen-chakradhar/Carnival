@@ -6,71 +6,27 @@
     <meta name="theme-color" content="#1C1113">
     <title>Carnival</title>
     <link rel="stylesheet" href="./styles/global.css">
-    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/index.css">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
   </head>
   <body>
     <main class="game-frame" id="gameFrame">
       <!-- grainy effect -->
       <div class="film-grain" aria-hidden="true"></div>
-      <header class="topline" id="topLine" hidden>
-        <button class="text-button back-button" id="backToHub"><i class="ri-arrow-left-line"> <span>back</span></i></button>
-        <div class="topline-right">
-          <div class="topline-dial">dial <strong id="topDialNumber">1</strong></div>
-          <div class="wallet"><i class="ri-circle-fill coin-icon"></i> <span id="walletValue">100</span><small>tokens</small></div>
-        </div>
-      </header>
       <!-- home screen -->
-      <section class="screen title-screen" id="titleScreen" aria-label="Title screen">
+      <section class="screen title-screen active" id="titleScreen" aria-label="Title screen">
         <div class="title-content">
           <div class="title-heading-block">
             <h1 class="game-title">carnival</h1>
             <p class="title-subtitle">Crank upto 11.</p>
           </div>
           <nav class="main-menu" aria-label="Main menu">
-            <button class="menu-button primary" id="newGame">play</button>
-            <button class="menu-button" id="settingsFromMenu">setting</button>
+            <a href="/main.html"><button class="menu-button primary" id="newGame">play</button></a>
+            <a href="/setting.html"><button class="menu-button" id="settingsFromMenu">setting</button></a>
           </nav>
         </div>
+      <div class="gradient" aria-hidden="true"></div>
       </section>
-      <!-- dial tutorial scene -->
-       <section class="screen dial-screen" id="dialScreen" aria-label="Carnival dial introduction">
-        <div class="dial-screen-glow"></div>
-        <div class="dial-page-content">
-          <div class="grand-dial" id="grandDial" aria-label="Carnival intensity dial">
-            <div class="dial-ticks" aria-hidden="true"></div>
-            <div class="dial-number" id="dialNumber">1</div>
-            <div class="dial-pointer" id="dialPointer"></div>
-            <div class="dial-center">○</div>
-            <div class="dial-11-label">crank to 11</div>
-          </div>
-          <h2 id="dialTitle">tutorial before the show</h2>
-          <p id="dialDescription">The dial begins at 1. This is the tutorial round: meet the four performers and try every attraction without risking your tokens.</p>
-          <button class="menu-button primary dial-action" id="dialContinue">Begin the tutorial</button>
-        </div>
-       </section>
-       <!-- setting -->
-        <section class="screen settings-screen active" id="settingsScreen" aria-label="Settings">
-          <div class="paper-panel settings-page-panel">
-            <h2>setting</h2>
-            <label class="setting-row">
-              <span>master volume <output id="masterOut">70%</output></span>
-              <input type="text" id="masterVolume" type="range" min="0" max="100" value="70">
-            </label>
-            <label class="setting-row">
-              <span>music volume <output id="masterOut">45%</output></span>
-              <input type="text" id="musicVolume" type="range" min="0" max="100" value="45">
-            </label>
-            <label class="setting-row">
-              <span>sound effects <output id="masterOut">75%</output></span>
-              <input type="text" id="sfxVolume" type="range" min="0" max="100" value="75">
-            </label>
-            <label class="setting-check"><input type="checkbox" id="reducedMotion">reduce animations</label>
-            <button class="menu-button primary full-width" id="settingsBack">back</button>
-            <button class="text-button reset-progress" id="resetProgress">reset saved progress</button>
-            <p class="tiny-note">your dial progress and tutorial completion are saved in this broswer. settings are saved separately.</p>
-          </div>
-        </section>
     </main>
     <script src="./scripts/script.js"></script>
   </body>

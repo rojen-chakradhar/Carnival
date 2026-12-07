@@ -62,4 +62,4 @@
       desc: 'The ducks are restless. Take your shots carefully.'
     }
   }
-)
+})

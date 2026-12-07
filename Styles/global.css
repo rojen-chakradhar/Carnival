@@ -36,8 +36,8 @@ body {
 }
 
 :root {
-  --normal-font: "EB-Garamond", Georgia, serif;
-  --heading-font: "Ewert", Georgia, serif;
+  --normal-font: "EB-Garamond", serif;
+  --heading-font: "Ewert", serif;
   --wine: #3A191D;
   --wine2: #5B2528;
   --ink: #26191A;
