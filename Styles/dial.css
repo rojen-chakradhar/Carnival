@@ -1,0 +1,43 @@
+.single-focus-page {
+	min-height: 100dvh;
+	display: grid;
+	place-items: center;
+	padding: 5rem 1rem 2rem;
+}
+
+.single-focus-page .page-bg {
+	object-position: center;
+}
+
+.dial-page-focus {
+	gap: 0.65rem;
+}
+
+.front-dial-wrap,
+.level-up-dial {
+	position: relative;
+	width: min(70dvw, 580px);
+	aspect-ratio: 1.1;
+	display: grid;
+	place-items: center;
+}
+
+.front-dial-photo,
+.level-up-dial img {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+	filter: drop-shadow(0 24px 38px #000);
+}
+
+.front-dial-number,
+.level-up-dial span {
+	position: absolute;
+	top: 54%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	font-family: var(--heading-font);
+	font-size: clamp(4rem, 12dvw, 8rem);
+	text-shadow: 0 3px 10px var(--wine);
+	color: var(--gold);
+}

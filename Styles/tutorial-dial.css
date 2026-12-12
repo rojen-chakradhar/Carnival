@@ -1,5 +1,5 @@
 .single-focus-page {
-	min-height: 100vh;
+	min-height: 100dvh;
 	display: grid;
 	place-items: center;
 	padding: 5rem 1rem 2rem;
@@ -12,7 +12,7 @@
 .single-focus-content,
 .dial-page-focus,
 .level-up-content {
-	width: min(92vw, 780px);
+	width: min(92dvw, 780px);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -36,7 +36,7 @@
 
 .dial-image-button {
 	position: relative;
-	width: min(44vw, 430px);
+	width: min(44dvw, 430px);
 	aspect-ratio: 2/3;
 	padding: 0;
 	border: 0;
@@ -64,7 +64,7 @@
 	left: 50%;
 	transform: translate(-50%, -50%);
 	font-family: var(--heading-font);
-	font-size: clamp(3rem, 8vw, 6rem);
+	font-size: clamp(3rem, 8dvw, 6rem);
 	color: var(--ink);
 	pointer-events: none;
 }
@@ -79,7 +79,7 @@
 .level-up-content h1 {
 	margin: 0.3rem;
 	font-family: var(--heading-font);
-	font-size: clamp(1.7rem, 4vw, 3.3rem);
+	font-size: clamp(1.7rem, 4dvw, 3.3rem);
 	font-weight: 400;
   color: var(--gold-light);
 }

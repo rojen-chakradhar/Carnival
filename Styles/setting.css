@@ -10,8 +10,8 @@
 
 .settings-content {
 	position: relative;
-	width: min(94vw, 650px);
-	padding: clamp(1.5rem, 4vw, 3.4rem);
+	width: min(94dvw, 650px);
+	padding: clamp(1.5rem, 4dvw, 3.4rem);
 	text-align: center;
 }
 
