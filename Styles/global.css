@@ -5,6 +5,7 @@
   text-decoration: none;
   list-style: none;
   scroll-behavior: smooth;
+  font-family: var(--normal-font);
   /* outline: 1px dotted red; */
 }
 
@@ -12,17 +13,13 @@ html,
 body {
   min-height: 100%;
   min-width: 100%;
-  font-family: var(--normal-font);
   font-size: 18px;
   color: var(--paper);
   background-color: #110C0E;
 }
 
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  min-height: 100dvh;
 }
 
 @font-face {
@@ -38,18 +35,19 @@ body {
 :root {
   --normal-font: "EB-Garamond", serif;
   --heading-font: "Ewert", serif;
-  --wine: #3A191D;
-  --wine2: #5B2528;
+  --wine-deep: #3A191D;
+  --wine: #5B2528;
   --ink: #26191A;
   --paper: #EADFC9;
-  --paper2: #D8C8A9;
-  --teal: #657F76;
-  --teal2: #405D57;
   --gold: #C49B5B;
-  --gold2: #E4C88D;
+  --gold-light: #E4C88D;
   --muted: #B5A48D;
-  --shadow: rgba(12, 5, 7, 0.48);
-  --ease: cubic-bezier(0.2, 0.75, 0.2. 1);
+  --shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+a {
+  color: inherit;
 }
 
 button, input {
@@ -57,159 +55,129 @@ button, input {
 }
 
 button {
+  color: inherit;
   cursor: pointer;
 }
 
 button:focus-visible, input:focus-visible {
-  outline: 2px solid var(--gold2);
-  outline-offset: 3px;
+	transform: translateY(-2px);
+	filter: brightness(1.12);
+	color: var(--gold-light);
 }
 
-.game-frame {
+.page {
   position: relative;
-  height: min(100dvh, 56.25dvw);
-  width: min(100dvw, 177.7778dvh);
-  aspect-ratio: 16/9;
-  box-shadow: 0 25px 90px #000000;
-  background-color: #221619;
+  min-height: 100dvh;
+  background-color: var(--ink);
   overflow: hidden;
   isolation: isolate;
 }
 
-.screen {
+.page-bg {
   position: absolute;
   inset: 0;
-  display: none;
-  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -3;
 }
 
-.screen.active {
-  display: block;
-  animation: screenIn 0.55s var(--ease) both;
+.ornate-button {
+	--button-bg: rgba(37, 13, 17, 0.72);
+	position: relative;
+	min-height: 49px;
+	min-width: 190px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.62rem 1.8rem 0.7rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.17em;
+	text-align: center;
+	border: 0;
+	border-top: 2px double var(--gold);
+	border-bottom: 2px double var(--gold);
+	border-radius: 18px 18px 13px 13px;
+	color: var(--gold-light);
+	background: var(--ink);
+	transition: transform 0.2s var(--ease), color 0.2s, background 0.2s, filter 0.2s;
+	cursor: pointer;
+	isolation: isolate;
 }
 
-.film-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.075;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
-  z-index: 999;
-  pointer-events: none;
+.ornate-button:hover, .ornate-button:focus-visible {
+	transform: translateY(-2px);
+	filter: brightness(1.12);
+	color: var(--gold-light);
 }
 
-.screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 100px rgba(8, 3, 5, 0.45);
-  pointer-events: none;
+.ornate-button.primary {
+	border-top-color: var(--gold);
+	border-bottom-color: var(--gold);
+  background: var(--ink);
 }
 
-.topline {
+.ornate-button:disabled {
+	opacity: 0.45;
+	transform: none;
+	cursor: not-allowed;
+}
+
+.hud {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 3.2%;
-  background: linear-gradient(180deg, rgba(14, 8, 10, 0.6), transparent);
-  z-index: 12;
+  padding: 1rem 1.5rem;
+  z-index: 8;
 }
 
-.topline[hidden] {
-  display: none;
-}
-
-.back-button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.topline-right {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 2vw, 24px);
-}
-
-.topline-dial {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
+.hud-back,
+.hud-settings {
+  font-size: 0.74rem;
   letter-spacing: 0.16em;
-  color: #D4BD92;
+  color: var(--gold-light);
 }
 
-.topline-dial strong {
-  height: 27px;
-  width: 27px;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  font-weight: normal;
-  border: 1px solid rgba(222, 187, 128, 0.75);
-  border-radius: 50%;
-  color: #F6DFB5;
-}
-
-.wallet {
+.hud-status {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 19px;
-  font-weight: bold;
-  text-shadow: 0 2px 8px #000;
-  color: var(--gold2);
+  gap: 0.65rem;
 }
 
-.wallet small {
-  font-size: 13px;
-  font-weight: normal;
-  color: var(--paper2);
-}
-
-.coin-icon {
-  font-size: 21px;
-  color: var(--gold2);
-}
-
-.eyebrow {
-  margin: 0 0 0.55em;
-  font-size: clamp(10px, 0.9vw, 14px);
+.hud-back,
+.dial-pill,
+.coin-pill {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.73rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.23em;
-  color: var(--gold2);
-}
-
-.tiny-note {
-  margin: 0.9rem 0 0;
-  font-size: clamp(11px, 0.8vw, 14px);
-  line-height: 1.4;
-  color: #786A58;
-}
-
-.text-button {
-  font-size: clamp(12px, 1vw, 16px);
-  letter-spacing: 0.08em;
-  border: 0;
-  color: var(--paper2);
-  background: none;
-}
-
-.text-button:hover {
-  color: #FFFFFF;
-}
-
-.icon-button {
-  height: 38px;
-  width: 38px;
-  font-size: 18px;
-  border: 1px solid rgba(234, 223, 201, 0.35);
-  border-radius: 50%;
+  outline: 2px solid var(--gold);
+  border-radius: 10px;
   color: var(--paper);
-  background: rgba(30, 18, 19, 0.4);
+  background: var(--ink);
+}
+
+.dial-pill b,
+.coin-pill b {
+  font-size: 1rem;
+  color: var(--gold-light);
+}
+
+.coin-pill img {
+  height: 30px;
+  width: 30px;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
 }

@@ -3,38 +3,53 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1C1113">
-    <title>Carnival</title>
-    <link rel="stylesheet" href="./styles/global.css">
-    <link rel="stylesheet" href="./styles/setting.css">
+    <meta name="theme-color" content="#1A1011">
+    <title>Setting | Carnival</title>
+    <link rel="stylesheet" href="/Styles/global.css">
+    <link rel="stylesheet" href="/Styles/setting.css">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
   </head>
-  <body>
-    <main class="game-frame" id="gameFrame">
-      <!-- grainy effect -->
-      <div class="film-grain" aria-hidden="true"></div>
-      <section class="screen settings-screen active" id="settingsScreen" aria-label="Settings">
-        <div class="paper-panel settings-page-panel">
-          <h2>setting</h2>
-          <label class="setting-row">
-            <span>master volume <output id="masterOut">70%</output></span>
-            <input type="range" id="masterVolume" type="range" min="0" max="100" value="70">
-          </label>
-          <label class="setting-row">
-            <span>music volume <output id="masterOut">45%</output></span>
-            <input type="range" id="musicVolume" type="range" min="0" max="100" value="45">
-          </label>
-          <label class="setting-row">
-            <span>sound effects <output id="masterOut">75%</output></span>
-            <input type="range" id="sfxVolume" type="range" min="0" max="100" value="75">
-          </label>
-          <label class="setting-check"><input type="checkbox" id="reducedMotion">reduce animations</label>
-          <a href="/index.html"><button class="menu-button primary full-width" id="settingsBack">back</button></a>
-          <button class="text-button reset-progress" id="resetProgress">reset saved progress</button>
-          <p class="tiny-note">your dial progress and tutorial completion are saved in this broswer. settings are saved separately.</p>
+  <body data-page="settings">
+    <main class="page settings-page">
+      <img src="/Assets/Images/Backgrounds/Exterior.webp" alt="Exterior image for setting page" class="page-bg">
+      <header class="hud">
+        <a href="main.html" aria-label="Back to main page" class="hud-back"><i class="ri-arrow-left-line"></i> main</a>
+        <div class="hud-status">
+          <span class="dial-pill">dial <b data-dial>1</b></span>
+          <span class="coin-pill">
+            <img src="/Assets/Images/Coin/Coin.webp" alt="coin image">
+            <b data-coins>180</b>
+          </span>
         </div>
+      </header>
+      <section class="settings-content">
+        <h1 class="page-title">setting</h1>
+        <div class="settings-lines">
+          <label class="setting-line">
+            <span>master volume</span>
+            <input type="range" id="masterVolume" type="range" min="0" max="100" value="80">
+            <output id="masterOut">80%</output>
+          </label>
+          <label class="setting-line">
+            <span>music volume</span>
+            <input type="range" id="musicVolume" type="range" min="0" max="100" value="45">
+            <output id="masterOut">45%</output>
+          </label>
+          <label class="setting-line">
+            <span>sound effects</span>
+            <input type="range" id="sfxVolume" type="range" min="0" max="100" value="70">
+            <output id="masterOut">70%</output>
+          </label>
+          <label class="setting-toggle"><span>reduce motion</span><input type="checkbox" id="reduceMotion"></label>
+        </div>
+        <div class="settings-actions">
+          <a href="/index.html" class="ornate-button">back</a>
+        </div>
+        <button class="reset-link" id="resetProgress">reset carnival progress</button>
+        <p class="fine-print">Progress and preferences are stored in this broswer.</p>
       </section>
     </main>
-    <script src="./scripts/script.js"></script>
+    <script src="/Scripts/core.js"></script>
+    <script src="/Scripts/script.js"></script>
   </body>
 </html>
