@@ -1,0 +1,98 @@
+.single-focus-page {
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 5rem 1rem 2rem;
+}
+
+.single-focus-page .page-bg {
+	object-position: center;
+}
+
+.single-focus-content,
+.dial-page-focus,
+.level-up-content {
+	width: min(92vw, 780px);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.6rem;
+	text-align: center;
+}
+
+.single-focus-content {
+  position: relative;
+}
+
+.single-focus-content::before {
+	content: '';
+	position: absolute;
+	inset: -2.2rem -2.5rem;
+	outline: 4px solid var(--gold);
+	border-radius: 20px;
+  background: var(--ink);
+	z-index: -1;
+}
+
+.dial-image-button {
+	position: relative;
+	width: min(44vw, 430px);
+	aspect-ratio: 2/3;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	perspective: 1000px;
+	cursor: pointer;
+}
+
+.large-dial-photo {
+  height: 100%;
+	width: 100%;
+	object-fit: contain;
+	filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.7));
+	transform: rotateX(18deg) rotateZ(-5deg);
+	transition: transform 0.5s var(--ease);
+}
+
+.dial-image-button:hover .large-dial-photo {
+	transform: rotateX(7deg) rotateZ(0) scale(1.04);
+}
+
+.dial-current {
+	position: absolute;
+	top: 64%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	font-family: var(--heading-font);
+	font-size: clamp(3rem, 8vw, 6rem);
+	color: var(--ink);
+	pointer-events: none;
+}
+
+.dial-copy {
+  width: min(100%, 620px);
+  margin-top: -1.2rem;
+}
+
+.dial-copy h1,
+.dial-page-focus h1,
+.level-up-content h1 {
+	margin: 0.3rem;
+	font-family: var(--heading-font);
+	font-size: clamp(1.7rem, 4vw, 3.3rem);
+	font-weight: 400;
+  color: var(--gold-light);
+}
+
+.dial-copy p,
+.dial-page-focus p,
+.level-up-content p {
+	max-width: 600px;
+	margin: 0.4rem auto 1.3rem;
+	line-height: 1.45;
+	color: var(--paper);
+}
+
+.dial-page-focus {
+	gap: 0.65rem;
+}
