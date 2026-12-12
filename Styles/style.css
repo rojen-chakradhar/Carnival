@@ -1,142 +1,261 @@
-.dial-screen {
-	display: none;
+.midway-page {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	padding: 6rem 2rem 2rem;
+}
+
+.midway-page .page-bg {
+	object-position: center 45%;
+}
+
+.midway-heading {
+	max-width: 760px;
+	margin: 0.5rem auto 0;
+	text-align: center;
+}
+
+.midway-heading h1 {
+	margin: 0.05em 0 0;
+	font-family: var(--heading-font);
+	font-size: clamp(2rem, 4vw, 3.5rem);
+	font-weight: 400;
+	text-transform: uppercase;
+	line-height: 1.18;
+	letter-spacing: 0.015em;
+	color: var(--gold);
+}
+
+.midway-heading p {
+	margin: 0.1rem auto;
+	color: var(--gold-light);
+	text-shadow: 0 2px 5px #00000030;
+}
+
+.midway-dial-area {
+	position: relative;
+	min-height: 170px;
+	width: min(100%, 1120px);
+	margin: 1rem auto 0.4rem;
+	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 28px;
-	background: radial-gradient(ellipse at 50% 46%, #63513d 0, #34443e 38%, #1c2020 72%, #100d11 100%);
+	gap: 4rem;
 }
 
-.dial-screen.active {
-	display: flex;
-}
-
-.dial-screen-glow {
-	position: absolute;
-	inset: 0;
-	background: radial-gradient(circle at 50% 44%, rgba(232, 188, 112, 0.18), transparent 42% ), linear-gradient(180deg, rgba(13, 8, 10, 0.15), rgba(13, 8, 10, 0.55));
-	pointer-events: none;
-}
-
-.dial-page-content {
-	position: relative;
-	max-height: 100%;
-	width: min(590px, 94%);
+.dial-side-wrap {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
-	gap: clamp(10px, 1.6vh, 20px);
-	text-align: center;
-	z-index: 1;
+	gap: 0.2rem;
 }
 
-.dial-page-content > .eyebrow {
-	margin: 0;
-	letter-spacing: 0.26em;
+.dial-side-label,
+.dial-tap-hint {
+	font-size: 0.63rem;
+	letter-spacing: 0.2em;
+	color: var(--paper);
 }
 
-.dial-page-content h2 {
-	margin: 0;
-	font-size: clamp(24px, 3vw, 40px);
-	font-weight: normal;
-	text-transform: uppercase;
-	line-height: 1.08;
-	text-shadow: 0 3px 12px #170d0d;
-	color: #f0dfbf;
-}
-
-.dial-page-content > p:not(.eyebrow) {
-	max-width: 550px;
-	font-size: clamp(14px, 1.35vw, 18px);
-	line-height: 1.55;
-	color: #dfd0b5;
-	margin: 0;
-}
-
-.grand-dial {
-	--dial-angle: -150deg;
+.dial-side-link {
 	position: relative;
-	width: clamp(190px, 27vw, 330px);
-	aspect-ratio: 1;
-	display: grid;
-	place-items: center;
-	border: 10px ridge #b18b53;
-	border-radius: 50%;
-	box-shadow: 0 0 0 5px #3c2522, 0 0 0 11px rgba(212, 174, 111, 0.36), 0 20px 45px rgba(0, 0, 0, 0.5), inset 0 0 22px #281a18;
-	background: radial-gradient(circle at 34% 28%, #d8bd83 0, #a47a43 43%, #4f3024 67%, #21191a 72%);
+	height: 142px;
+	width: 176px;
+	display: block;
+	transition: transform 0.35s var(--ease);
+	perspective: 600px;
 }
 
-.dial-ticks {
+.dial-side-photo {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+	filter: drop-shadow(0 12px 10px #00000060);
+	transform: rotateX(59deg) rotateZ(-8deg) scale(1.34);
+	transition: transform 0.35s var(--ease);
+}
+
+.dial-side-link:hover {
+	transform: translateY(-6px);
+}
+
+.dial-side-link:hover .dial-side-photo {
+	filter: brightness(1.2) drop-shadow(0 14px 13px #00000060);
+	transform: rotateX(34deg) rotateZ(0deg) scale(1.4);
+}
+
+.dial-side-number {
 	position: absolute;
-	inset: 9%;
-	border-radius: 50%;
-	mask: radial-gradient(circle, transparent 0 72%, #000 73% 100%);
-	background: repeating-conic-gradient(from -135deg, rgba(53, 34, 25, 0.92) 0deg 1.2deg, transparent 1.2deg 30deg);
-}
-
-.dial-number {
-	position: relative;
-	width: 46%;
-	aspect-ratio: 1;
-	display: grid;
-	place-items: center;
-	font-family: var(--font-display);
-	font-size: clamp(66px, 9vw, 112px);
-	line-height: 1;
-	text-shadow: 0 2px rgba(255, 255, 255, 0.3);
-	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45);
-	border: 5px double #593326;
-	border-radius: 50%;
-	color: #3b2020;
-	background: radial-gradient(circle at 35% 30%, #f2dfb1, #b38a50 73%, #704a31);
-	z-index: 2;
-}
-
-.dial-pointer {
-	position: absolute;
-	top: 4%;
+	top: 54%;
 	left: 50%;
-	height: 47%;
-	width: 7px;
-	border-radius: 8px;
-	box-shadow: 0 0 12px rgba(248, 210, 140, 0.5);
-	transform-origin: 50% 98%;
-	transform: translateX(-50%) rotate(var(--dial-angle));
-	background: linear-gradient(90deg, #613b29, #f0d69a, #70462d);
-	transition: transform 1.05s cubic-bezier(0.18, 0.8, 0.17, 1);
-	z-index: 3;
-}
-
-.dial-center {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	height: 35px;
-	width: 35px;
-	display: grid;
-	place-items: center;
-	font-size: 16px;
-	border-radius: 50%;
-	border: 3px solid #e4c183;
 	transform: translate(-50%, -50%);
-	color: #f5e1b9;
-	background: #572d28;
-	z-index: 4;
+	font-family: var(--heading-font);
+	font-size: 2rem;
+	color: var(--gold);
+	pointer-events: none;
 }
 
-.dial-11-label {
+.performer-stations {
+	width: min(100%, 1450px);
+	margin: 1.2rem auto 0.7rem;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.1rem;
+	align-items: end;
+}
+
+.performer-station {
+	position: relative;
+	height: clamp(250px, 31vw, 390px);
+	display: block;
+	filter: brightness(0.9) saturate(0.9);
+	transition: transform 0.32s var(--ease), filter 0.32s;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.performer-station:hover,
+.performer-station:focus-visible {
+	transform: translateY(-4px);
+	filter: brightness(1.14) saturate(1.05);
+}
+
+.station-scene {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+	z-index: -3;
+}
+
+.station-vignette {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(10, 5, 7, 0.08), rgba(10, 5, 7, 0.2) 42%, rgba(10, 5, 7, 0.93) 100%);
+	z-index: -2;
+}
+
+.station-performer {
+	position: absolute;
+	left: 50%;
+	bottom: 3.2rem;
+	transform: translateX(-50%);
+	height: 76%;
+	width: 85%;
+	object-fit: contain;
+	object-position: center bottom;
+	filter: drop-shadow(0 8px 11px #000);
+	transition: transform 0.32s var(--ease);
+}
+
+.performer-station:hover .station-performer {
+	transform: translateX(-50%) translateY(-5px);
+}
+
+.station-table {
 	position: absolute;
 	left: 0;
 	right: 0;
-	bottom: 7%;
-	font-size: clamp(9px, 1vw, 13px);
-	letter-spacing: 0.24em;
-	text-align: center;
-	text-shadow: 0 2px 4px #221313;
-	color: #f0d6a2;
+	bottom: 2rem;
+	height: 27%;
+	overflow: hidden;
+	z-index: 1;
 }
 
-.dial-action {
-	min-height: 48px;
-	width: min(300px, 90%);
+.station-table img {
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+	object-position: center 35%;
+	opacity: 0.85;
+	filter: sepia(0.28) brightness(0.8);
+}
+
+.station-caption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 0.7rem 0.5rem;
+	text-align: center;
+	text-shadow: 0 2px 5px #000;
+	background: linear-gradient(0deg, rgba(15, 6, 8, 0.96), rgba(15, 6, 8, 0.58));
+	z-index: 2;
+}
+
+.station-caption strong {
+	font-size: clamp(0.95rem, 1.4vw, 1.35rem);
+	font-weight: 600;
+	color: var(--gold);
+}
+
+.station-caption em {
+	font-size: 1rem;
+	font-family: var(--normal-font);
+	font-style: normal;
+	color: var(--paper);
+}
+
+.midway-bottom {
+	width: min(100%, 1200px);
+	margin: auto auto 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	text-align: center;
+}
+
+.tutorial-progress,
+.level-ten-progress {
+	margin: 0.5rem auto;
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding: 0.45rem 1.1rem;
+	outline: 4px solid var(--gold);
+	border-radius: 20px;
+	background: var(--ink);
+}
+
+.tutorial-progress span,
+.level-ten-progress span {
+	font-size: 1rem;
+	color: var(--paper);
+}
+
+.tutorial-progress b,
+.level-ten-progress b {
+	font-size: 1.2rem;
+}
+
+.tutorial-progress p,
+.level-ten-progress p {
+	font-size: 1rem;
+	color: var(--paper);
+}
+
+.tutorial-progress .ornate-button {
+	margin-top: 1em;
+}
+
+.midway-actions {
+	margin-top: 0.55rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+}
+
+.small-link {
+	text-decoration: underline;
+	color: var(--gold-light);
+}
+
+.small-link:hover {
+	color: var(--gold);
 }

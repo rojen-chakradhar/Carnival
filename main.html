@@ -5,38 +5,95 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1C1113">
     <title>Carnival</title>
-    <link rel="stylesheet" href="./styles/global.css">
-    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="/Styles/global.css">
+    <link rel="stylesheet" href="/Styles/style.css">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
   </head>
-  <body>
-    <main class="game-frame" id="gameFrame">
-      <!-- grainy effect -->
-      <div class="film-grain" aria-hidden="true"></div>
-      <header class="topline" id="topLine">
-        <a href="/index.html"><button class="text-button back-button" id="backToHub"><i class="ri-arrow-left-line"> <span>back</span></i></button></a>
-        <div class="topline-right">
-          <div class="topline-dial">dial <strong id="topDialNumber">1</strong></div>
-          <div class="wallet"><i class="ri-circle-fill coin-icon"></i> <span id="walletValue">100</span><small>tokens</small></div>
+  <body data-page="midway">
+    <main class="page midway-page">
+      <img class="page-bg" src="/Assets/Images/Backgrounds/Interior.webp" alt="Carnival midway at night">
+      <header class="hud">
+        <a href="index.html" aria-label="Back to main page" class="hud-back"><i class="ri-arrow-left-line"></i> back</a>
+        <div class="hud-status">
+          <span class="dial-pill">dial <b data-dial>1</b></span>
+          <span class="coin-pill">
+            <img src="/Assets/Images/Coin/Coin.webp" alt="coin image">
+            <b data-coins>100</b>
+          </span>
         </div>
       </header>
-      <!-- dial tutorial scene -->
-      <section class="screen dial-screen active" id="dialScreen" aria-label="Carnival dial introduction">
-       <div class="dial-screen-glow"></div>
-       <div class="dial-page-content">
-         <div class="grand-dial" id="grandDial" aria-label="Carnival intensity dial">
-           <div class="dial-ticks" aria-hidden="true"></div>
-           <div class="dial-number" id="dialNumber">1</div>
-           <div class="dial-pointer" id="dialPointer"></div>
-           <div class="dial-center">○</div>
-           <div class="dial-11-label">crank to 11</div>
-         </div>
-         <h2 id="dialTitle">tutorial before the show</h2>
-         <p id="dialDescription">The dial begins at 1. This is the tutorial round: meet the four performers and try every attraction without risking your tokens.</p>
-         <button class="menu-button primary dial-action" id="dialContinue">Begin the tutorial</button>
-       </div>
+      <section class="midway-heading">
+        <h1 class="page-title">main</h1>
+        <p id="hubMessage">Four attractions await. Every victory pushes the carnival one dial higher.</p>
       </section>
-    </main>
-    <script src="./scripts/script.js"></script>
+      <div class="midway-dial-area">
+        <div class="dial-side-wrap">
+          <a href="dial.html" class="dial-side-link" aria-label="Open the carnival dial">
+            <img src="/Assets/Images/Ball/Ball.webp" alt="Antique clock representing the carnival dial" class="dial-side-photo">
+            <span class="dial-side-number" data-dial>1</span>
+          </a>
+        </div>
+      </div>
+      <section class="performer-stations" aria-label="Carnival performers">
+        <a class="performer-station" href="performer-cups.html" data-game="cups" aria-label="Meet The Shell Keeper">
+          <img class="station-performer" src="https://images.pexels.com/photos/28616271/pexels-photo-28616271.jpeg?auto=compress&cs=tinysrgb&w=900" alt="The Shell Keeper performer portrait" loading="lazy">
+          <span class="station-table">
+            <img src="https://images.pexels.com/photos/13425273/pexels-photo-13425273.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Vintage wooden game table" loading="lazy">
+          </span>
+          <span class="station-caption">
+            <strong>The Shell Keeper</strong>
+            <em>Follow the pearl</em>
+          </span>
+        </a>
+        <a class="performer-station" href="performer-cards.html" data-game="cards" aria-label="Meet The Card Magician">
+          <img class="station-performer" src="https://images.pexels.com/photos/6691392/pexels-photo-6691392.jpeg?auto=compress&cs=tinysrgb&w=900" alt="The Card Magician performer portrait" loading="lazy">
+          <span class="station-table">
+            <img src="https://images.pexels.com/photos/13425273/pexels-photo-13425273.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Vintage wooden game table" loading="lazy">
+          </span>
+          <span class="station-caption">
+            <strong>The Card Magician</strong>
+            <em>Read the next card</em>
+          </span>
+        </a>
+        <a class="performer-station" href="performer-wheel.html" data-game="wheel" aria-label="Meet The Wheelmaster">
+          <img class="station-performer" src="https://images.pexels.com/photos/28924439/pexels-photo-28924439.jpeg?auto=compress&cs=tinysrgb&w=900" alt="The Wheelmaster performer portrait" loading="lazy">
+          <span class="station-table">
+            <img src="https://images.pexels.com/photos/13425273/pexels-photo-13425273.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Vintage wooden game table" loading="lazy">
+          </span>
+          <span class="station-caption">
+            <strong>The Wheelmaster</strong>
+            <em>Test your fortune</em>
+          </span>
+        </a>
+        <a class="performer-station" href="performer-ducks.html" data-game="ducks" aria-label="Meet The Duck Marshal">
+          <img class="station-performer" src="https://images.pexels.com/photos/15951651/pexels-photo-15951651.jpeg?auto=compress&cs=tinysrgb&w=900" alt="The Duck Marshal performer portrait" loading="lazy">
+          <span class="station-table">
+            <img src="https://images.pexels.com/photos/13425273/pexels-photo-13425273.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Vintage wooden game table" loading="lazy">
+          </span>
+          <span class="station-caption">
+            <strong>The Duck Marshal</strong>
+            <em>Take your shots</em>
+          </span>
+        </a>
+      </section>
+      <section class="midway-bottom">
+        <div id="tutorialProgress" class="tutorial-progress" hidden>
+          <span>YOUR FIRST VISIT</span>
+          <b id="tutorialCount">0 / 4 ATTRACTIONS TRIED</b>
+          <p>Meet each performer and play a free practice round.</p>
+          <button id="completeTutorial" class="ornate-button primary" hidden>TURN THE DIAL TO 2</button>
+        </div>
+        <div id="levelTenProgress" class="level-ten-progress" hidden>
+          <span>THE TENTH NOTCH</span>
+          <b><span id="levelTenCount">0</span> / 5 WINS</b>
+          <p>Five victories will push the dial beyond its limit.</p>
+        </div>
+      </section>
+      <div class="midway-actions">
+        <a href="credits.html" class="small-link">CREDITS & ASSET SOURCES</a>
+      </div>
+      </main>
+    <script src="/Scripts/core.js"></script>
+    <script src="/Scripts/script.js"></script>
   </body>
 </html>
