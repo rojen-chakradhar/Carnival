@@ -1,0 +1,88 @@
+.performer-page {
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	padding: 6rem 2rem 2rem;
+}
+
+.performer-intro-layout {
+	width: min(100%, 1120px);
+	margin: auto;
+	display: grid;
+	grid-template-columns: minmax(250px, 0.8fr) minmax(300px, 1fr);
+	align-items: center;
+	gap: clamp(1rem, 4dvw, 4rem);
+}
+
+.performer-photo-wrap {
+	position: relative;
+	height: min(68dvh, 650px);
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.performer-portrait {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+	object-position: center bottom;
+	filter: drop-shadow(0 18px 20px #000);
+	transition: transform 0.3s, filter 0.3s;
+}
+
+.performer-portrait.talking {
+	filter: brightness(1.08) drop-shadow(0 18px 20px #000);
+	animation: portraitTalk 0.55s ease-in-out infinite alternate;
+}
+
+.performer-dialogue {
+	padding: 1.3rem 1.5rem;
+	border-top: 2px double var(--gold);
+	border-bottom: 2px double var(--gold);
+	box-shadow: var(--shadow);
+	background: rgba(21, 9, 11, 0.76);
+}
+
+.performer-dialogue h1 {
+	margin: 0.1rem 0;
+	font-family: var(--heading-font);
+	font-size: clamp(1.6rem, 3.3dvw, 3rem);
+	font-weight: 400;
+  color: var(--gold);
+}
+
+.performer-role {
+	margin: 0.1rem 0 1rem;
+	color: var(--gold-light);
+}
+
+.dialogue-caption {
+	min-height: 105px;
+	font-size: 1.25rem;
+	line-height: 1.4;
+	color: var(--paper);
+}
+
+.dialogue-options {
+	margin: 1rem 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.9rem;
+}
+
+.dialogue-options .ornate-button {
+	min-width: 230px;
+}
+
+.skip-dialogue {
+	margin: 0.4rem 0 0;
+	display: block;
+	padding-left: 0;
+}
+
+.performer-dialogue .ornate-button {
+	margin-top: 0.5rem;
+}
