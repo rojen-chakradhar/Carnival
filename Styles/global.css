@@ -181,3 +181,124 @@ button:focus-visible, input:focus-visible {
   border: 1px solid var(--gold);
   border-radius: 50%;
 }
+
+.dial-copy h1,
+.dial-page-focus h1,
+.level-up-content h1 {
+  font-family: var(--heading-font);
+  font-size: clamp(1.7rem, 4vw, 3.3rem);
+  font-weight: 400;
+  margin: 0.3rem;
+}
+
+.dial-copy p,
+.dial-page-focus p,
+.level-up-content p {
+  max-width: 600px;
+  margin: 0.4rem auto 1.3rem;
+  line-height: 1.45;
+  text-shadow: 0 2px 12px #00000070;
+  color: var(--paper);
+}
+
+.small-link,
+.reset-link {
+  padding: 0.55rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: rgba(229, 207, 170, 0.45);
+  text-underline-offset: 5px;
+  border: 0;
+  color: var(--gold-light);
+  background: none;
+  cursor: pointer;
+}
+
+.small-link:hover,
+.reset-link:hover {
+  color: var(--gold);
+}
+
+.single-focus-content,
+.dial-page-focus,
+.level-up-content {
+  width: min(92vw, 780px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.page-back,
+.single-back {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.4rem;
+  font-size: .76rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-shadow: 0 2px 8px #000;
+  z-index: 5;
+}
+
+.front-dial-wrap,
+.level-up-dial {
+  position: relative;
+  width: min(70vw, 580px);
+  aspect-ratio: 1.1;
+  display: grid;
+  place-items: center;
+}
+
+.front-dial-photo,
+.level-up-dial img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 38px #000);
+}
+
+.front-dial-number,
+.level-up-dial span {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--heading-font);
+  font-size: clamp(4rem, 12vw, 8rem);
+  color: var(--paper);
+  text-shadow: 0 3px 10px var(--wine);
+}
+
+.tutorial-progress,
+.level-ten-progress {
+	margin: 0.5rem auto;
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding: 0.45rem 1.1rem;
+	outline: 4px solid var(--gold);
+	border-radius: 20px;
+	background: var(--ink);
+}
+
+.tutorial-progress span,
+.level-ten-progress span {
+	font-size: 1rem;
+	color: var(--paper);
+}
+
+.tutorial-progress b,
+.level-ten-progress b {
+	font-size: 1.2rem;
+}
+
+.tutorial-progress p,
+.level-ten-progress p {
+	font-size: 1rem;
+	color: var(--paper);
+}

@@ -103,14 +103,6 @@
 	display: block;
 	font-size: 1.2rem;
 	text-transform: capitalize;
-	text-decoration: underline;
-	border: none;
-	background: transparent;
-	color: var(--gold);
-}
-
-.reset-link:hover {
-	color: var(--gold-light);
 }
 
 .settings-content .fine-print {

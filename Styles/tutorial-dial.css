@@ -9,17 +9,6 @@
 	object-position: center;
 }
 
-.single-focus-content,
-.dial-page-focus,
-.level-up-content {
-	width: min(92dvw, 780px);
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.6rem;
-	text-align: center;
-}
-
 .single-focus-content {
   position: relative;
 }
@@ -72,25 +61,6 @@
 .dial-copy {
   width: min(100%, 620px);
   margin-top: -1.2rem;
-}
-
-.dial-copy h1,
-.dial-page-focus h1,
-.level-up-content h1 {
-	margin: 0.3rem;
-	font-family: var(--heading-font);
-	font-size: clamp(1.7rem, 4dvw, 3.3rem);
-	font-weight: 400;
-  color: var(--gold-light);
-}
-
-.dial-copy p,
-.dial-page-focus p,
-.level-up-content p {
-	max-width: 600px;
-	margin: 0.4rem auto 1.3rem;
-	line-height: 1.45;
-	color: var(--paper);
 }
 
 .dial-page-focus {

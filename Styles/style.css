@@ -209,35 +209,6 @@
 	text-align: center;
 }
 
-.tutorial-progress,
-.level-ten-progress {
-	margin: 0.5rem auto;
-	display: inline-flex;
-	flex-direction: column;
-	gap: 0.2rem;
-	padding: 0.45rem 1.1rem;
-	outline: 4px solid var(--gold);
-	border-radius: 20px;
-	background: var(--ink);
-}
-
-.tutorial-progress span,
-.level-ten-progress span {
-	font-size: 1rem;
-	color: var(--paper);
-}
-
-.tutorial-progress b,
-.level-ten-progress b {
-	font-size: 1.2rem;
-}
-
-.tutorial-progress p,
-.level-ten-progress p {
-	font-size: 1rem;
-	color: var(--paper);
-}
-
 .tutorial-progress .ornate-button {
 	margin-top: 1em;
 }
@@ -249,13 +220,4 @@
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 1.5rem;
-}
-
-.small-link {
-	text-decoration: underline;
-	color: var(--gold-light);
-}
-
-.small-link:hover {
-	color: var(--gold);
 }

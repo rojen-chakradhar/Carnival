@@ -13,8 +13,7 @@
 	gap: 0.65rem;
 }
 
-.front-dial-wrap,
-.level-up-dial {
+.front-dial-wrap {
 	position: relative;
 	width: min(70dvw, 580px);
 	aspect-ratio: 1.1;
@@ -22,16 +21,14 @@
 	place-items: center;
 }
 
-.front-dial-photo,
-.level-up-dial img {
+.front-dial-photo {
 	height: 100%;
 	width: 100%;
 	object-fit: contain;
 	filter: drop-shadow(0 24px 38px #000);
 }
 
-.front-dial-number,
-.level-up-dial span {
+.front-dial-number {
 	position: absolute;
 	top: 54%;
 	left: 50%;
