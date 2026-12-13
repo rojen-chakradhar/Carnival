@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			b.setAttribute("aria-label", "Shoot duck target");
 			const img = document.createElement("img");
 			img.src =
-				"https://images.pexels.com/photos/2764989/pexels-photo-2764989.jpeg?auto=compress&cs=tinysrgb&w=700";
+				"Assets/Images/Duck/Duck.webp";
 			img.alt = "Rubber duck from a carnival pond";
 			img.style.setProperty("--duck-x", `${15 + ((i * 17) % 70)}%`);
 			img.style.setProperty("--duck-y", `${22 + ((i * 19) % 62)}%`);

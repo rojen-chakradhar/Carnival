@@ -5,20 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1C1113">
     <title>Cups Shuffel | Carnival</title>
-    <link rel="shortcut icon" href="/Assets/Images/Favicon/Favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="/Styles/global.css">
-    <!-- <link rel="stylesheet" href="/Styles/performer.css"> -->
+    <link rel="shortcut icon" href="Assets/Images/Favicon/Favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="Styles/global.css">
+    <!-- <link rel="stylesheet" href="Styles/performer.css"> -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
   </head>
   <body data-page="cups">
     <main class="page game-page cups-page" data-game="cups">
-      <img class="page-bg" src="/Assets/Images/Backgrounds/Interior.webp" alt="Antique theatre curtains">
+      <img class="page-bg" src="Assets/Images/Backgrounds/Interior.webp" alt="Antique theatre curtains">
       <header class="hud">
         <a href="main.html" aria-label="Back to main page" class="hud-back"><i class="ri-arrow-left-line"></i> back</a>
         <div class="hud-status">
           <span class="dial-pill">dial <b data-dial>1</b></span>
           <span class="coin-pill">
-            <img src="/Assets/Images/Coin/Coin.webp" alt="coin image">
+            <img src="Assets/Images/Coin/Coin.webp" alt="coin image">
             <b data-coins>100</b>
           </span>
         </div>
@@ -32,13 +32,13 @@
       <section class="game-layout">
         <div class="game-stage cups-stage">
           <img class="stage-table-photo" src="https://images.pexels.com/photos/13425273/pexels-photo-13425273.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Wooden tabletop" loading="lazy">
-          <img class="pearl-image" id="pearlImage" src="https://images.pexels.com/photos/6087153/pexels-photo-6087153.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Glass pearl">
+          <img class="pearl-image" id="pearlImage" src="Assets/Images/Ball/Ball.webp" alt="Glass pearl">
           <div class="cup-row" id="cupRow" aria-label="Choose a cup"></div>
           <p class="stage-instruction" id="cupsStatus">Place your wager, then begin the shuffle.</p>
         </div>
         <aside class="game-controls">
           <div class="coin-wager">
-            <img src="https://images.pexels.com/photos/3222684/pexels-photo-3222684.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Brass coins">
+            <img src="Assets/Images/Coin/Coin.webp" alt="Brass coins">
             <div>
               <label for="cupWager">YOUR WAGER</label>
               <input id="cupWager" type="number" min="1" max="100" value="10">
@@ -48,12 +48,12 @@
             <button class="ornate-button primary" id="startCups">COVER & SHUFFLE</button>
             <button class="ornate-button" id="replayCups" hidden>PLAY AGAIN</button>
           </div>
-          <p class="game-help" id="cupDifficulty">Three cups · slow shuffle</p>
-          <p class="fine-print">The pearl begins beneath the leftmost cup. Watch each exchange.</p>
+          <p class="game-help" id="cupDifficulty">Three cups, slow shuffle</p>
+          <p class="fine-print">The ball begins beneath the a cup. Watch each exchange.</p>
         </aside>
       </section>
     </main>
-    <script src="/Scripts/core.js"></script>
-    <script src="/Scripts/cups.js"></script>
+    <script src="Scripts/core.js"></script>
+    <script src="Scripts/cups.js"></script>
   </body>
 </html>
