@@ -1,0 +1,71 @@
+.result-page {
+	display: grid;
+	place-items: center;
+	padding: 2rem;
+}
+
+.result-content {
+	width: min(94dvw, 650px);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 2.4rem 1rem;
+	text-align: center;
+	outline: 4px solid var(--gold);
+	border-radius: 20px;
+  background: var(--ink);
+}
+
+.result-coin-image {
+	height: 130px;
+	width: 130px;
+	margin-bottom: 1rem;
+	object-fit: cover;
+	border: 2px solid var(--gold);
+	border-radius: 50%;
+}
+
+.result-content .page-title {
+  font-family: var(--heading-font);
+	font-size: clamp(2rem, 5dvw, 4rem);
+  color: var(--gold);
+}
+
+.result-content p {
+	max-width: 520px;
+	line-height: 1.45;
+}
+
+.result-stats {
+	margin: 1rem 0 1.5rem;
+	display: flex;
+	gap: 2rem;
+	letter-spacing: 0.14em;
+	font-size: 0.75rem;
+}
+
+.result-stats b {
+	display: block;
+	font-size: 1.4rem;
+	color: var(--paper);
+}
+
+.level-ten-result,
+.level-ten-panel {
+	margin: 0 0 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding: 0.65rem 1rem;
+	border-top: 1px solid var(--gold);
+	border-bottom: 1px solid var(--gold);
+}
+
+.level-ten-result b,
+.level-ten-panel b {
+	font-size: 1.4rem;
+}
+
+.level-ten-result small {
+	letter-spacing: 0.15em;
+}
