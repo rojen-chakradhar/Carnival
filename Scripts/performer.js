@@ -1,66 +1,73 @@
 document.addEventListener("DOMContentLoaded", () => {
-	const C = window.Carnival,
-		game = document.querySelector(".performer-page")?.dataset.game;
-	const data = {
-		cups: {
-			greeting:
-				"Ah, a curious eye. Watch closely; the ball never stays where you expect.",
-			help: "Choose a wager. The ball begins beneath the leftmost cup. Follow the cup through every exchange, then choose where it stopped.",
-		},
-		cards: {
-			greeting: "A card has been chosen. But can you see what comes next?",
-			help: "Place your wager, reveal the first card, then predict whether the next card will be higher or lower. A tie returns your wager.",
-		},
-		wheel: {
-			greeting:
-				"One little coin. One little turn. Fortune has a theatrical sense of humour.",
-			help: "Choose your wager, place your coin and spin. The pointer lands on a prize multiplier. Some segments pay nothing.",
-		},
-		ducks: {
-			greeting:
-				"Steady hands, dear guest. The ducks are quicker than they look.",
-			help: "Pay the entry fee. Click moving ducks to score hits. You have five shots; two hits are needed to win.",
-		},
-	}[game];
-	const caption = document.getElementById("dialogueCaption"),
-		portrait = document.querySelector(".performer-portrait"),
-		opts = document.getElementById("dialogueOptions"),
-		cont = document.getElementById("continueDialogue");
-	let timer = null;
-	function type(text, done) {
-		clearInterval(timer);
-		caption.textContent = "";
-		let i = 0;
-		portrait.classList.add("talking");
-		timer = setInterval(() => {
-			caption.textContent = text.slice(0, ++i);
-			if (i % 3 === 0) C.playBlip(215 + Math.random() * 80, 0.04);
-			if (i >= text.length) {
-				clearInterval(timer);
-				portrait.classList.remove("talking");
-				done?.();
-			}
-		}, 28);
-	}
-	function showOptions() {
-		opts.hidden = false;
-		cont.hidden = true;
-		document.getElementById("skipDialogue").hidden = true;
-	}
-	type(data.greeting, () => {
-		cont.hidden = false;
-		cont.textContent = "CONTINUE";
-	});
-	cont.addEventListener("click", () => {
-		type(data.help, showOptions);
-	});
-	document
-		.getElementById("howToPlay")
-		.addEventListener("click", () => type(data.help, showOptions));
-	document.getElementById("skipDialogue").addEventListener("click", () => {
-		clearInterval(timer);
-		portrait.classList.remove("talking");
-		caption.textContent = data.greeting;
-		showOptions();
-	});
+  const C = window.Carnival;
+  const game = document.querySelector(".performer-page")?.dataset.game;
+  const data = {
+    cups: {
+      greeting: "Ah, a curious eye. Watch closely; the pearl is quicker than it looks.",
+      help: "Choose your wager and press Cover and Shuffle. The pearl begins beneath the first cup. Follow that cup through every exchange, then choose where it stopped."
+    },
+    cards: {
+      greeting: "A card has been chosen. But can you see what comes next?",
+      help: "Place your wager and draw the first card. Then choose Higher or Lower for the next card. A correct prediction wins; a tie returns your wager."
+    },
+    wheel: {
+      greeting: "One little coin. One little turn. Fortune has a theatrical sense of humour.",
+      help: "Choose your wager, insert your coin and spin. The pointer will land on a prize segment. Some segments pay nothing."
+    },
+    ducks: {
+      greeting: "Steady hands, dear guest. The ducks are quicker than they look.",
+      help: "Pay the entry fee and shoot the moving ducks. You have five shots; hit at least two to win."
+    }
+  }[game];
+
+  const caption = document.getElementById("dialogueCaption");
+  const portrait = document.querySelector(".performer-portrait");
+  const options = document.getElementById("dialogueOptions");
+  const continueButton = document.getElementById("continueDialogue");
+  const skipButton = document.getElementById("skipDialogue");
+  const howButton = document.getElementById("howToPlay");
+  if (!data || !caption || !portrait || !options || !continueButton || !skipButton || !howButton) return;
+
+  let timer = null;
+  let typing = false;
+  function stopTyping() {
+    clearInterval(timer);
+    typing = false;
+    portrait.classList.remove("talking");
+  }
+  function typeText(text, done) {
+    stopTyping();
+    caption.textContent = "";
+    let index = 0;
+    typing = true;
+    portrait.classList.add("talking");
+    timer = setInterval(() => {
+      caption.textContent = text.slice(0, ++index);
+      if (index % 3 === 0) C.playBlip(215 + Math.random() * 80, 0.04);
+      if (index >= text.length) {
+        stopTyping();
+        if (done) done();
+      }
+    }, 25);
+  }
+  function showOptions() {
+    stopTyping();
+    options.hidden = false;
+    continueButton.hidden = true;
+    skipButton.hidden = true;
+    howButton.focus();
+  }
+  function showGreetingDone() {
+    continueButton.hidden = false;
+    continueButton.textContent = "CONTINUE";
+    skipButton.hidden = false;
+  }
+
+  continueButton.addEventListener("click", () => typeText(data.help, showOptions));
+  howButton.addEventListener("click", () => typeText(data.help, showOptions));
+  skipButton.addEventListener("click", () => {
+    caption.textContent = data.greeting;
+    showOptions();
+  });
+  typeText(data.greeting, showGreetingDone);
 });
