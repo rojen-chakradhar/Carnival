@@ -15,10 +15,7 @@
   };
   function recordGame(game,won,payout=0,stake=0){
     let levelChanged=false,levelTenComplete=false,practice=isTutorial();
-    // Tutorial rounds are free: they mark an attraction as tried but never change the wallet or dial.
     if(practice){state.tutorialGames[game]=true;save();return {practice:true,won,levelChanged:false,levelTenComplete:false,tutorialCount:countTutorial()};}
-    // Each game deducts its stake when the round starts. Here we only add the payout/refund,
-    // preventing losing rounds from charging the player twice.
     state.coins+=Math.max(0,payout);
     if(won){state.wins++;if(state.dial<10){state.dial++;levelChanged=true;}else if(state.dial===10){state.winsAtTen=Math.min(5,state.winsAtTen+1);if(state.winsAtTen>=5){state.dial=11;levelChanged=true;levelTenComplete=true;}}}
     save();return {practice:false,won,levelChanged,levelTenComplete,tutorialCount:countTutorial(),winsAtTen:state.winsAtTen};

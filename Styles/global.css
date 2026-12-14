@@ -24,12 +24,12 @@ body {
 
 @font-face {
 	font-family: "Ewert";
-	src: url("/Assets/Fonts/Ewert/Ewert-Regular.woff2");
+	src: url("Assets/Fonts/Ewert/Ewert-Regular.woff2");
 }
 
 @font-face {
 	font-family: "EB-Garamond";
-	src: url("/Assets/Fonts/EB_Garamond/EBGaramond-VariableFont_wght.woff2");
+	src: url("Assets/Fonts/EB_Garamond/EBGaramond-VariableFont_wght.woff2");
 }
 
 :root {
